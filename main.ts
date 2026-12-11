@@ -36,15 +36,15 @@
 import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const LAMPORTS = 1_000_000_000n;
-const STAKE = 40_000_000n; // 0.04 SOL
+const STAKE = 15_000_000n; // 0.04 SOL
 const MIN_STAKE = 12_000_000n; // 0.012 SOL, above the 0.01 round-trip bar
-const MIN_REAL_RESERVE = 5n * LAMPORTS;
-const MIN_TRADES = 15;
-const MIN_RISE_BPS = 1200n; // +12% from first seen price
-const TAKE_PROFIT_BPS = 12000n; // value >= 128% of cost
-const STOP_LOSS_BPS = 8500n; // value <= 84% of cost
+const MIN_REAL_RESERVE = 2n * LAMPORTS;
+const MIN_TRADES = 5;
+const MIN_RISE_BPS = 600n; // +12% from first seen price
+const TAKE_PROFIT_BPS = 11800n; // value >= 128% of cost
+const STOP_LOSS_BPS = 9000n; // value <= 84% of cost
 const TRAIL_ARM_BPS = 11800n; // peak >= 118% of cost arms the trail
-const MAX_HOLD_SLOTS = 900;
+const MAX_HOLD_SLOTS = 450;
 
 interface Watch {
   firstQuote: bigint;
@@ -156,8 +156,8 @@ await runBot({
       const den = curve.virtual_token_reserves * w.firstQuote;
       if (den === 0n) continue;
       const riseBps = num / den - 10000n;
-      if (riseBps > -2500n) continue; // dip-buy: at least 25% below first price
-      if (riseBps < -7000n) continue; // down 70%+: likely dead, skip
+      if (riseBps < MIN_RISE_BPS) continue;
+      if (riseBps > 40000n) continue; // already +400%: too late, skip
       // Stale curves (no trade for 600 slots) have lost their push.
       if (state.slot - curve.reserves_slot > 600) continue;
       qualifying.push({ mint, riseBps });
