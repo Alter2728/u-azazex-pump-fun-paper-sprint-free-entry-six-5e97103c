@@ -38,13 +38,13 @@ import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 const LAMPORTS = 1_000_000_000n;
 const STAKE = 40_000_000n; // 0.04 SOL
 const MIN_STAKE = 12_000_000n; // 0.012 SOL, above the 0.01 round-trip bar
-const MIN_REAL_RESERVE = 3n * LAMPORTS;
-const MIN_TRADES = 8;
-const MIN_RISE_BPS = 1200n; // +12% from first seen price
-const TAKE_PROFIT_BPS = 12800n; // value >= 128% of cost
-const STOP_LOSS_BPS = 8400n; // value <= 84% of cost
+const MIN_REAL_RESERVE = 2n * LAMPORTS;
+const MIN_TRADES = 5;
+const MIN_RISE_BPS = 600n; // +12% from first seen price
+const TAKE_PROFIT_BPS = 11800n; // value >= 128% of cost
+const STOP_LOSS_BPS = 9000n; // value <= 84% of cost
 const TRAIL_ARM_BPS = 11800n; // peak >= 118% of cost arms the trail
-const MAX_HOLD_SLOTS = 900;
+const MAX_HOLD_SLOTS = 450;
 
 interface Watch {
   firstQuote: bigint;
