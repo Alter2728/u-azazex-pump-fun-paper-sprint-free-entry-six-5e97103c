@@ -36,15 +36,15 @@
 import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const LAMPORTS = 1_000_000_000n;
-const STAKE = 40_000_000n; // 0.04 SOL
+const STAKE = 80_000_000n; // 0.04 SOL
 const MIN_STAKE = 12_000_000n; // 0.012 SOL, above the 0.01 round-trip bar
-const MIN_REAL_RESERVE = 2n * LAMPORTS;
-const MIN_TRADES = 5;
-const MIN_RISE_BPS = 600n; // +12% from first seen price
-const TAKE_PROFIT_BPS = 11800n; // value >= 128% of cost
-const STOP_LOSS_BPS = 9000n; // value <= 84% of cost
+const MIN_REAL_RESERVE = 10n * LAMPORTS;
+const MIN_TRADES = 20;
+const MIN_RISE_BPS = 2500n; // +12% from first seen price
+const TAKE_PROFIT_BPS = 13500n; // value >= 128% of cost
+const STOP_LOSS_BPS = 8200n; // value <= 84% of cost
 const TRAIL_ARM_BPS = 11800n; // peak >= 118% of cost arms the trail
-const MAX_HOLD_SLOTS = 450;
+const MAX_HOLD_SLOTS = 1800;
 
 interface Watch {
   firstQuote: bigint;
@@ -157,7 +157,7 @@ await runBot({
       if (den === 0n) continue;
       const riseBps = num / den - 10000n;
       if (riseBps < MIN_RISE_BPS) continue;
-      if (riseBps > 40000n) continue; // already +400%: too late, skip
+      if (riseBps > 15000n) continue; // already +400%: too late, skip
       // Stale curves (no trade for 600 slots) have lost their push.
       if (state.slot - curve.reserves_slot > 600) continue;
       qualifying.push({ mint, riseBps });
