@@ -9,17 +9,17 @@
 //
 // Strategy, deliberately small and quick rather than heroic:
 //  - Watch every new curve. A coin becomes buyable only once real money
-//    has arrived (real reserve >= 3 SOL, so the 1% cap allows a real
-//    stake), it has printed at least 8 trades, and its spot price is up
-//    at least 12% from the first price we saw for it — someone else is
+//    has arrived (real reserve >= 2 SOL, so the 1% cap allows a real
+//    stake), it has printed at least 5 trades, and its spot price is up
+//    at least 10% from the first price we saw for it — someone else is
 //    already pushing it, we just rent the momentum briefly.
-//  - Stake is 0.04 SOL (0.4% of capital), never above the size cap, so
+//  - Stake is 0.015 SOL (0.15% of capital), never above the size cap, so
 //    a total wipeout on one coin costs almost nothing and 20+ round
 //    trips are easy to reach inside six hours.
-//  - Exits are mechanical: take profit at +28% over cost, stop loss at
-//    -16%, a trailing exit once a position has been up 18% and gives
-//    back a third of the gain, and a hard time stop after 900 slots
-//    (~6 minutes) so capital keeps cycling into fresh coins.
+//  - Exits are mechanical: take profit at +12% over cost, stop loss at
+//    -8%, a trailing exit once a position has been up 18% and gives
+//    back a third of the gain, and a hard time stop after 300 slots
+//    (~2 minutes) so capital keeps cycling into fresh coins.
 //  - A coin is traded at most once: no revenge re-entries into a curve
 //    that already stopped us out.
 //  - Portfolio guardrail: if marked equity ever falls 8% below the
@@ -36,11 +36,11 @@
 import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 
 const LAMPORTS = 1_000_000_000n;
-const STAKE = 15_000_000n; // 0.04 SOL
+const STAKE = 15_000_000n; // 0.015 SOL
 const MIN_STAKE = 12_000_000n; // 0.012 SOL, above the 0.01 round-trip bar
 const MIN_REAL_RESERVE = 2n * LAMPORTS;
 const MIN_TRADES = 5;
-const MIN_RISE_BPS = 1000n; // +12% from first seen price
+const MIN_RISE_BPS = 1000n; // +10% from first seen price
 const TAKE_PROFIT_BPS = 11200n; // value >= 128% of cost
 const STOP_LOSS_BPS = 9200n; // value <= 84% of cost
 const TRAIL_ARM_BPS = 11800n; // peak >= 118% of cost arms the trail

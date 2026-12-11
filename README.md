@@ -16,16 +16,16 @@ place needs net PnL above 0 after fees, at least 20 round trips of
 A conservative momentum scalper, written fresh for this bounty:
 
 - A coin becomes buyable only once real money has arrived (real
-  reserve at least 3 SOL), it has printed at least 8 trades, and its
-  spot price is up at least 12% (but not more than 400%) from the
+  reserve at least 2 SOL), it has printed at least 5 trades, and its
+  spot price is up at least 10% (but not more than 400%) from the
   first price seen — someone else is pushing it; the bot rents the
   momentum briefly.
-- Stake is 0.04 SOL per coin, never above the size cap, so one total
+- Stake is 0.015 SOL per coin, never above the size cap, so one total
   wipeout costs almost nothing and 20+ round trips fit easily in six
   hours. Each coin is traded at most once.
-- Exits are mechanical: take profit at +28% over cost, stop loss at
-  -16%, a trailing exit after an 18% peak that gives back a third of
-  the gain, and a hard time stop after 900 slots so capital keeps
+- Exits are mechanical: take profit at +12% over cost, stop loss at
+  -8%, a trailing exit after an 18% peak that gives back a third of
+  the gain, and a hard time stop after 300 slots so capital keeps
   cycling into fresh coins.
 - Portfolio guardrails: stake halves if marked equity falls 8% below
   starting capital; new entries stop entirely at -15%.
